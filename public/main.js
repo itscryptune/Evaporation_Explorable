@@ -241,6 +241,58 @@ get("fanOff").addEventListener("click", () => {
 humidity.addEventListener("input", updateFan);
 updateFan();
 
+const handsPicture = get("handsPicture");
+const blowButton = get("blow");
+const coolAgainButton = get("coolAgain");
+
+const coolingDuration = 2850;
+let coolingTimer;
+let coolingPlayCount = 0;
+
+function stopCooling() {
+  clearTimeout(coolingTimer);
+  handsPicture.onload = null;
+  handsPicture.onerror = null;
+}
+
+function finishCooling() {
+  stopCooling();
+  handsPicture.src = "assets/hands-dry.png";
+  handsPicture.alt = "The wet hand lost extra heat as the water evaporated.";
+  get("coolNote").textContent = "Both lost heat to the cooler air. The wet one lost extra heat as the water evaporated.";
+  blowButton.hidden = true;
+  coolAgainButton.hidden = false;
+}
+
+function resetCooling() {
+  stopCooling();
+  handsPicture.src = "assets/hands-wet.png";
+  handsPicture.alt = "Two hands, one dry and one wet.";
+  get("coolNote").textContent = "";
+  blowButton.hidden = false;
+  blowButton.disabled = false;
+  coolAgainButton.hidden = true;
+}
+
+blowButton.addEventListener("click", () => {
+  if (reducedMotion) {
+    finishCooling();
+    return;
+  }
+
+  blowButton.disabled = true;
+  get("coolNote").textContent = "Watch what happens to the water droplet.";
+  handsPicture.onload = () => {
+    coolingTimer = setTimeout(finishCooling, coolingDuration);
+  };
+  handsPicture.onerror = finishCooling;
+
+  coolingPlayCount++;
+  handsPicture.src = "assets/hands-drying.gif?play=" + coolingPlayCount;
+});
+
+coolAgainButton.addEventListener("click", resetCooling);
+
 function resetLesson() {
   resetShirt();
   temperature.value = 20;
@@ -249,4 +301,5 @@ function resetLesson() {
   humidity.value = 50;
   fanOn = false;
   updateFan();
+  resetCooling();
 }

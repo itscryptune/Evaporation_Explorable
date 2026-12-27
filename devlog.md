@@ -11,3 +11,5 @@
 > I added the folded handkerchief example. You can fold it twice, once or spread it out and compare the exposed top area. I drew them and added them to `public/assets`.
 
 > I added a fan that can be switched on and off. I also added a humidity slider to show how moist the surrounding air is and what happens when it reaches 100%. I drew the assets and made a gif for animation.
+
+> I drew and added two hands, one wet and one dry. The water drop disappears while air blows over the hands, showing why the wet one loses extra heat. Used AI assistance to fix it.
