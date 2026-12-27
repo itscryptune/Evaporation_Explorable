@@ -1,0 +1,192 @@
+:root {
+  --ink: #252525;
+  --blue: #276c98;
+  --faint: #d7d7d1;
+}
+
+body {
+  background: #fffefa;
+  color: var(--ink);
+  margin: 0;
+  font: 18px/1.6 Arial, Helvetica, sans-serif;
+}
+
+main {
+  max-width: 1000px;
+  padding: 44px 30px 30px;
+  margin: auto;
+}
+
+h1, h2 {
+  font-family: "Segoe Print", "Comic Sans MS", cursive;
+  font-weight: normal;
+  line-height: 1.25;
+  letter-spacing: -.5px;
+  margin: 0 0 27px;
+  font-size: clamp(30px, 4.8vw, 44px);
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+.page {
+  min-height: 505px;
+}
+
+.opening {
+  max-width: 680px;
+  margin: auto;
+  padding-top: 55px;
+  text-align: center;
+}
+
+.opening p {
+  max-width: 560px;
+  margin: 0 auto 18px;
+}
+
+@media (max-width: 690px) {
+  main {
+    padding: 28px 21px;
+  }
+
+  body {
+    font-size: 17px;
+  }
+
+  h1, h2 {
+    margin-bottom: 20px;
+    letter-spacing: 0;
+  }
+
+  .page {
+    min-height: 0;
+  }
+
+  .opening {
+    padding: 28px 0;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1:focus, h2:focus {
+  outline: none;
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: 42px;
+  align-items: start;
+}
+
+.picture {
+  margin: 0;
+  padding-top: 4px;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.controls {
+  text-align: center;
+  font-size: 16px;
+  max-width: 400px;
+  margin: 4px auto 0;
+}
+
+button {
+  font: inherit;
+}
+
+button {
+  color: var(--blue);
+  border: 1px solid var(--blue);
+  border-radius: 3px;
+  background: transparent;
+  padding: 7px 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #edf4f5;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .5;
+  background: transparent;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 7px 0 16px;
+}
+
+.result {
+  color: var(--blue);
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+nav {
+  border-top: 1px solid var(--faint);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 19px;
+  margin-top: 22px;
+}
+
+nav button {
+  min-width: 86px;
+}
+
+#next {
+  background: var(--blue);
+  color: #fff;
+}
+
+#next:hover {
+  background: #215c82;
+}
+
+#count {
+  color: #6a6a64;
+  font-size: 14px;
+}
+
+@media (max-width: 690px) {
+  .lesson {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .picture {
+    max-width: 465px;
+    margin: auto;
+    width: 100%;
+  }
+
+  nav {
+    margin-top: 24px;
+  }
+}
