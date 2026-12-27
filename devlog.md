@@ -12,4 +12,7 @@
 
 > I added a fan that can be switched on and off. I also added a humidity slider to show how moist the surrounding air is and what happens when it reaches 100%. I drew the assets and made a gif for animation.
 
-> I drew and added two hands, one wet and one dry. The water drop disappears while air blows over the hands, showing why the wet one loses extra heat. Used AI assistance to fix it.
+> I drew and added two hands, one wet and one dry. The water drop disappears while air blows over the hands, showing why the wet one loses extra heat.
+
+> I added a comparison of evaporation and boiling. Used two simple drawings to show that evaporation can happen even without boiling the water.
+    
