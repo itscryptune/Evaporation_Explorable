@@ -312,3 +312,39 @@ button[aria-pressed="true"] {
   max-width: 500px;
   margin: 10px auto 0;
 }
+
+.opening {
+  min-height: 0;
+  padding-top: 10px;
+}
+
+.opening-image {
+  display: block;
+  width: 360px;
+  max-width: 100%;
+  max-height: 27vh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+main:has(#opening:not([hidden])) {
+  padding-bottom: 10px;
+}
+
+.page:has(#fanPicture) {
+  min-height: 0;
+}
+
+.page:has(#fanPicture) .picture {
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.page:has(#fanPicture) .lesson-text p {
+  margin-bottom: 10px;
+}
+
+main:has(.page:not([hidden]) #fanPicture) {
+  padding-top: 30px;
+  padding-bottom: 10px;
+} 
