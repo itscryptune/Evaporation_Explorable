@@ -15,4 +15,5 @@
 > I drew and added two hands, one wet and one dry. The water drop disappears while air blows over the hands, showing why the wet one loses extra heat.
 
 > I added a comparison of evaporation and boiling. Used two simple drawings to show that evaporation can happen even without boiling the water.
-    
+
+> I added the last page. I ended this explorable with a joke about Mom finding out you know how to dry clothes.
