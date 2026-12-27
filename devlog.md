@@ -19,3 +19,5 @@
 > I added the last page. I ended this explorable with a joke about Mom finding out you know how to dry clothes.
 
 > I added a drawing on the first page. 
+
+> I created `README.md`.
