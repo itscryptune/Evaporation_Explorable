@@ -35,6 +35,10 @@ nextButton.addEventListener("click", () => {
     return;
   }
 
+  if (pages[pageIndex].id === "intro") {
+    finishShirt();
+  }
+
   showPage(pageIndex + 1);
 });
 
@@ -96,6 +100,41 @@ waitButton.addEventListener("click", () => {
 
 wetAgainButton.addEventListener("click", resetShirt);
 
+const temperature = get("temperature");
+
+function showVapour(container, count) {
+  container.replaceChildren();
+
+  for (let i = 0; i < count; i++) {
+    const arrow = document.createElement("img");
+    arrow.src = "assets/water-vapour.png";
+    arrow.alt = "";
+    container.appendChild(arrow);
+  }
+}
+
+function updateTemperature() {
+  const value = Number(temperature.value);
+
+  get("tempValue").value = value + "°C";
+  const label = get("warmTemperature");
+  label.src = "assets/temperature-text/temperature-" + value + ".png";
+  label.alt = value + "°C";
+
+  // The arrows illustrate the change in evaporation, not its actual rate.
+  showVapour(get("warmVapour"), 1 + Math.round(value / 10));
+
+  get("tempNote").textContent = value === 10
+    ? "Both samples are at the same temperature."
+    : "More molecules escape from the warmer water.";
+}
+
+showVapour(get("coldVapour"), 2);
+updateTemperature();
+temperature.addEventListener("input", updateTemperature);
+
 function resetLesson() {
   resetShirt();
+  temperature.value = 20;
+  updateTemperature();
 }
