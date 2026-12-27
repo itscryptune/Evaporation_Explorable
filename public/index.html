@@ -73,9 +73,33 @@
     </div>
   </section>
 
+  <section class="page" hidden>
+    <h2>Let’s spread out the clothes</h2>
+    <div class="lesson">
+      <div class="lesson-text">
+        <p>Imagine a wet handkerchief, 20 cm long and 20 cm wide. Fold it in half twice and put it on a table.</p>
+        <p>Now unfold it and compare how much of the top is in contact with the air.</p>
+        <p>When we spread out the cloth, 4 times as much of its top surface is exposed. More water molecules have a chance to escape at once.</p>
+        <p>So don't leave your wet clothes in a pile!</p>
+        <p class="small">We are only measuring the top surface here. Other exposed surfaces can dry too.</p>
+      </div>
+      <figure class="picture">
+        <img id="clothPicture" src="assets/cloth-folded-twice.png" width="800" height="448" alt="A 20 cm square cloth folded twice; its top measures 10 cm by 10 cm.">
+        <div class="controls">
+          <div class="buttons choices" role="group" aria-label="Cloth">
+            <button data-fold="2" aria-pressed="true">Folded twice</button>
+            <button data-fold="1" aria-pressed="false">Folded once</button>
+            <button data-fold="0" aria-pressed="false">Spread out</button>
+          </div>
+          <p id="clothNote" class="result" aria-live="polite"></p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <nav aria-label="Continue through the lesson">
     <button id="back" disabled>← Back</button>
-    <span id="count">1 / 3</span>
+    <span id="count">1 / 4</span>
     <button id="next">Next →</button>
   </nav>
 </main>

@@ -46,7 +46,6 @@ const shirtPicture = get("shirtPicture");
 const waitButton = get("wait");
 const wetAgainButton = get("wetAgain");
 
-// The drying GIF has 43 frames at 20 frames per second.
 const dryingDuration = 2150;
 let shirtTimer;
 let shirtPlayCount = 0;
@@ -121,7 +120,6 @@ function updateTemperature() {
   label.src = "assets/temperature-text/temperature-" + value + ".png";
   label.alt = value + "°C";
 
-  // The arrows illustrate the change in evaporation, not its actual rate.
   showVapour(get("warmVapour"), 1 + Math.round(value / 10));
 
   get("tempNote").textContent = value === 10
@@ -133,8 +131,44 @@ showVapour(get("coldVapour"), 2);
 updateTemperature();
 temperature.addEventListener("input", updateTemperature);
 
+const foldButtons = document.querySelectorAll("[data-fold]");
+const clothPicture = get("clothPicture");
+
+const clothStates = [
+  { image: "cloth-spread.png", width: 20, height: 20 },
+  { image: "cloth-folded-once.png", width: 10, height: 20 },
+  { image: "cloth-folded-twice.png", width: 10, height: 10 }
+];
+
+function setFold(folds) {
+  const cloth = clothStates[folds];
+  const area = cloth.width * cloth.height;
+
+  clothPicture.src = "assets/" + cloth.image;
+  clothPicture.alt = "Cloth with a top surface of " + area + " square centimetres.";
+
+  foldButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(Number(button.dataset.fold) === folds));
+  });
+
+  get("clothNote").textContent = area + " cm² of cloth is exposed on top.";
+
+  if (folds === 0) {
+    get("clothNote").textContent += " Four times the folded area!";
+  }
+}
+
+foldButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    setFold(Number(button.dataset.fold));
+  });
+});
+
+setFold(2);
+
 function resetLesson() {
   resetShirt();
   temperature.value = 20;
   updateTemperature();
+  setFold(2);
 }

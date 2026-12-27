@@ -7,3 +7,5 @@
 > I added the wet shirt example. Clicking Wait a while plays the drying GIF i made and reveals where the water went. Added Back and Next buttons so I can move between the two pages. Used Ai to bebug.
 
 > I made small diagrams of water on cloth. The slider changes the temperature of the right one and the number of arrows makes it easier to see why warmer water evaporates faster. I added my own temperature text. Used Ai assistance for fixing bug in arranging them on the webiste.
+
+> I added the folded handkerchief example. You can fold it twice, once or spread it out and compare the exposed top area. I drew them and added them to `public/assets`.
