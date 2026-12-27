@@ -97,9 +97,39 @@
     </div>
   </section>
 
+  <section class="page" hidden>
+    <h2>What about a fan?</h2>
+    <div class="lesson">
+      <div class="lesson-text">
+        <p>The air right next to a wet shirt becomes moist as the water evaporates. Some of those water molecules go into the air, but others return to the liquid.</p>
+        <p>A fan pushes that moist air away and brings in air from the rest of the room. If that air is drier, the shirt dries faster.</p>
+        <p>Turn on the fan, then try increasing the humidity.</p>
+        <p>Relative humidity tells us how close the air is to being saturated with water vapour at its current temperature. A fan helps less when the whole room is humid.</p>
+        <p class="small">At 100% humidity, if the cloth and air are at the same temperature, the water leaving and returning balances out.</p>
+      </div>
+      <figure class="picture">
+        <div class="asset-scene">
+          <img id="fanPicture" src="assets/fan-off.png" width="800" height="448" alt="A wet shirt hanging beside a fan that is switched off.">
+          <canvas id="humidityDots" width="500" height="280" aria-hidden="true"></canvas>
+          <img id="exchangeLabel" class="exchange-label" src="assets/equal-exchange.png" width="800" height="448" alt="Equal exchange between water and air." hidden>
+        </div>
+        <figcaption>Light dots: room humidity · Dark dots: water vapour near the shirt</figcaption>
+        <div class="controls">
+          <div class="buttons" role="group" aria-label="Fan">
+            <button id="fanOff" aria-pressed="true">Fan off</button>
+            <button id="fanOn" aria-pressed="false">Fan on</button>
+          </div>
+          <label for="humidity">Relative humidity <output id="humidityValue">50%</output></label>
+          <input type="range" id="humidity" min="20" max="100" step="10" value="50">
+          <p id="fanNote" class="result" aria-live="polite"></p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <nav aria-label="Continue through the lesson">
     <button id="back" disabled>← Back</button>
-    <span id="count">1 / 4</span>
+    <span id="count">1 / 5</span>
     <button id="next">Next →</button>
   </nav>
 </main>

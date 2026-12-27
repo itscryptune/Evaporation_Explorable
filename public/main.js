@@ -92,7 +92,6 @@ waitButton.addEventListener("click", () => {
   };
   shirtPicture.onerror = finishShirt;
 
-  // Changing the URL starts the GIF from the beginning on every replay.
   shirtPlayCount++;
   shirtPicture.src = "assets/shirt-drying.gif?play=" + shirtPlayCount;
 });
@@ -166,9 +165,88 @@ foldButtons.forEach((button) => {
 
 setFold(2);
 
+const fanPicture = get("fanPicture");
+const humidity = get("humidity");
+const humidityCanvas = get("humidityDots");
+const humidityContext = humidityCanvas.getContext("2d");
+let fanOn = false;
+
+function drawHumidity(value) {
+  const ctx = humidityContext;
+  ctx.clearRect(0, 0, humidityCanvas.width, humidityCanvas.height);
+  ctx.fillStyle = "#a6d9f1";
+
+  const spots = [];
+  for (let y = 35; y <= 200; y += 33) {
+    for (let x = 25; x <= 475; x += 30) {
+      if (x >= 145 && x <= 350) continue; // shirt
+      if (x <= 110 && y > 95) continue; // fan
+      spots.push({ x, y });
+    }
+  }
+
+  const count = Math.round(spots.length * value / 100);
+  for (let i = 0; i < count; i++) {
+    const spot = spots[Math.floor(i * spots.length / count)];
+    ctx.beginPath();
+    ctx.arc(spot.x, spot.y, 2.3, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
+function updateFan() {
+  const value = Number(humidity.value);
+
+  get("humidityValue").value = value + "%";
+  get("exchangeLabel").hidden = value !== 100;
+  drawHumidity(value);
+
+  get("fanOn").setAttribute("aria-pressed", String(fanOn));
+  get("fanOff").setAttribute("aria-pressed", String(!fanOn));
+
+  let image = "assets/fan-off.png";
+  if (fanOn) {
+    image = reducedMotion ? "assets/fan-on.png" : "assets/fan-on.gif";
+  }
+
+  if (fanPicture.getAttribute("src") !== image) {
+    fanPicture.src = image;
+  }
+
+  fanPicture.alt = fanOn
+    ? "Moving air carries water vapour away from the wet shirt."
+    : "A wet shirt hanging beside a switched-off fan.";
+
+  if (value === 100) {
+    get("fanNote").textContent = "At the same temperature, the shirt cannot lose water overall.";
+  } else if (value >= 80) {
+    get("fanNote").textContent = "The room is already humid, so water leaves the shirt more slowly.";
+  } else {
+    get("fanNote").textContent = fanOn
+      ? "The moist air is being carried away."
+      : "Water vapour builds up around the cloth.";
+  }
+}
+
+get("fanOn").addEventListener("click", () => {
+  fanOn = true;
+  updateFan();
+});
+
+get("fanOff").addEventListener("click", () => {
+  fanOn = false;
+  updateFan();
+});
+
+humidity.addEventListener("input", updateFan);
+updateFan();
+
 function resetLesson() {
   resetShirt();
   temperature.value = 20;
   updateTemperature();
   setFold(2);
+  humidity.value = 50;
+  fanOn = false;
+  updateFan();
 }

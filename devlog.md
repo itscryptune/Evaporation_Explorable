@@ -9,3 +9,5 @@
 > I made small diagrams of water on cloth. The slider changes the temperature of the right one and the number of arrows makes it easier to see why warmer water evaporates faster. I added my own temperature text. Used Ai assistance for fixing bug in arranging them on the webiste.
 
 > I added the folded handkerchief example. You can fold it twice, once or spread it out and compare the exposed top area. I drew them and added them to `public/assets`.
+
+> I added a fan that can be switched on and off. I also added a humidity slider to show how moist the surrounding air is and what happens when it reaches 100%. I drew the assets and made a gif for animation.
